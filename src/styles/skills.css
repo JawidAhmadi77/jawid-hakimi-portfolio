@@ -1,0 +1,93 @@
+/* Phase 03 — Skills. Same identity: editorial type, mono meta, violet. */
+.skills{position:relative;isolation:isolate;overflow-x:clip;
+  padding:clamp(120px,16vh,190px) 0 clamp(90px,12vh,140px)}
+.skills-glow{position:absolute;inset:0 auto auto -12%;width:50vw;height:50vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.18),transparent 65%);filter:blur(10px);z-index:-1;pointer-events:none}
+.skills .reveal{opacity:1}
+.core-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:72px}
+.core-card{position:relative;padding:34px 28px 40px;border:1px solid var(--border);border-radius:20px;
+  background:linear-gradient(180deg,rgba(124,58,237,.08),rgba(10,5,26,.35));
+  transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .45s,box-shadow .45s}
+.core-card:hover{transform:translateY(-8px);border-color:rgba(196,167,255,.45);
+  box-shadow:0 34px 70px -34px rgba(124,58,237,.65)}
+.core-mark{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;
+  border:1px solid rgba(196,167,255,.30);background:rgba(124,58,237,.12);color:var(--violet-2);
+  transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.core-card:hover .core-mark{transform:rotate(-6deg) scale(1.06)}
+.tech-mark-svg{width:36px;height:36px}
+.tech-mark-text{font-family:var(--font-display);font-weight:800;font-size:1.35rem}
+.core-role{margin-top:26px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted)}
+.core-card h3{font-family:var(--font-display);font-size:1.7rem;letter-spacing:-.02em;margin-top:10px}
+.core-text{margin-top:12px;line-height:1.75;color:var(--muted);font-size:.98rem}
+.core-index{position:absolute;top:26px;right:26px;font-family:var(--font-mono);
+  font-size:.75rem;font-weight:600;color:var(--violet-2)}
+.tool-pills{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.tool-pills li{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;
+  border:1px solid rgba(196,167,255,.28);border-radius:999px;padding:7px 13px;color:#e9e2ff;
+  transition:background .3s,border-color .3s}
+.tool-pills li:hover{background:rgba(124,58,237,.22);border-color:rgba(196,167,255,.55)}
+.cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:110px}
+.cap-card{position:relative;padding:38px 34px;border:1px solid var(--border);border-radius:20px;
+  background:rgba(255,255,255,.015);transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .45s}
+.cap-card:hover{transform:translateY(-6px);border-color:rgba(196,167,255,.45)}
+.cap-card h3{font-family:var(--font-display);font-size:1.45rem;letter-spacing:-.015em;max-width:16rem}
+.cap-card p{margin-top:12px;line-height:1.75;color:var(--muted);max-width:30rem}
+.workflow{margin-top:120px}
+.workflow-track{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+  margin:56px 0 0;padding:0;border-top:1px solid var(--border)}
+.workflow-step{position:relative;padding:30px 20px 8px 0}
+.workflow-step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;
+  background:var(--violet-2);box-shadow:0 0 0 5px rgba(168,85,247,.18)}
+.workflow-num{font-family:var(--font-mono);font-size:.75rem;font-weight:600;color:var(--violet-2)}
+.workflow-step h4{font-family:var(--font-display);font-size:1.12rem;margin-top:12px}
+.workflow-step p{margin-top:10px;line-height:1.7;color:var(--muted);font-size:.94rem}
+@media (max-width:1100px){
+  .core-grid{grid-template-columns:repeat(2,1fr)}
+  .workflow-track{grid-template-columns:repeat(3,1fr);row-gap:36px}
+}
+@media (max-width:768px){
+  .core-grid,.cap-grid{grid-template-columns:minmax(0,1fr)}
+  .workflow-track{grid-template-columns:minmax(0,1fr);border-top:none;border-left:1px solid var(--border);margin-left:4px}
+  .workflow-step{padding:6px 0 26px 28px}
+  .workflow-step::before{top:12px;left:-5px}
+  .cap-grid{margin-top:80px}
+  .workflow{margin-top:80px}
+}
+@media (prefers-reduced-motion:reduce){
+  .core-card:hover,.cap-card:hover,.core-card:hover .core-mark{transform:none}
+}
+/* Skills polish v2 — brand glow, gradient edge, pill icons */
+.core-card{overflow:hidden}
+.core-card::before{content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(196,167,255,.65),transparent);opacity:.55}
+.core-card::after{content:"";position:absolute;inset:auto -30% -55% auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.28),transparent 65%);opacity:0;transition:opacity .45s;pointer-events:none}
+.core-card:hover::after{opacity:1}
+.core-mark{box-shadow:0 14px 34px -16px rgba(124,58,237,.8),inset 0 1px 0 rgba(255,255,255,.10)}
+.tool-pills li{display:inline-flex;align-items:center;gap:8px}
+.pill-icon{width:14px;height:14px;flex:none}
+.cap-card{overflow:hidden}
+.cap-card::before{content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(196,167,255,.5),transparent)}
+/* Skills strength v3 — 3D tilt spotlight, richer depth */
+.core-grid{perspective:1200px}
+.core-card{transform-style:preserve-3d;will-change:transform;
+  background:
+    radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(168,85,247,.16),transparent 55%),
+    linear-gradient(180deg,rgba(124,58,237,.10),rgba(10,5,26,.45))}
+.core-mark{transform:translateZ(34px)}
+.core-card h3,.core-role,.core-text{transform:translateZ(18px)}
+.cap-card{background:
+  radial-gradient(520px circle at 85% 0%,rgba(124,58,237,.14),transparent 55%),
+  rgba(255,255,255,.015)}
+/* Award-standard v4 — oversized type, ghost word, contact-sheet numbers */
+.skills::before{content:"EXPERTISE";position:absolute;top:40px;right:-1%;z-index:-1;
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1;
+  font-size:clamp(5rem,13vw,12rem);color:transparent;
+  -webkit-text-stroke:1px rgba(196,167,255,.10);pointer-events:none}
+.skills .focus-row h4{font-size:clamp(1.5rem,2.6vw,2.15rem);letter-spacing:-.025em;line-height:1.08}
+.skills .focus-row{padding:38px 18px}
+.skills .core-card h3{font-size:1.9rem}
+.workflow-step h4{font-size:1.3rem}
+@media (max-width:768px){.skills::before{font-size:4.2rem;top:26px}}
