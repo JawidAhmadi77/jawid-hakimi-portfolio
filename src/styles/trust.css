@@ -1,0 +1,130 @@
+/* Trust & conversion — Why work with me, FAQ, process and proof polish.
+   Same dark-purple luxury language as testimonials/contact. */
+
+/* ---------- Why work with me ---------- */
+.why-me{margin-top:110px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.why-card{position:relative;overflow:hidden;padding:36px 30px 34px;border-radius:22px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(420px circle at 12% 0%,var(--why-glow),transparent 58%),
+    linear-gradient(180deg,rgba(124,58,237,.08),rgba(10,5,26,.45));
+  transition:transform .55s cubic-bezier(.22,1,.36,1),border-color .55s,box-shadow .55s}
+.why-card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--why-color),transparent);
+  opacity:.55;transition:opacity .5s}
+.why-card:hover{transform:translateY(-8px);border-color:rgba(196,167,255,.5);
+  box-shadow:0 38px 74px -38px var(--why-glow),0 30px 60px -30px rgba(124,58,237,.7)}
+.why-card:hover::before{opacity:1}
+.why-icon{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;
+  border-radius:18px;color:var(--why-color);
+  background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 30px -14px var(--why-glow),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.why-icon svg{width:28px;height:28px}
+.why-card:hover .why-icon{transform:rotate(-7deg) scale(1.08)}
+.why-card .core-index{position:absolute;top:30px;right:28px}
+.why-card h4{font-family:var(--font-display);font-size:1.28rem;letter-spacing:-.015em;margin-top:24px}
+.why-card p{margin-top:13px;line-height:1.8;color:var(--muted);font-size:.97rem}
+
+/* ---------- GitHub proof prominence ---------- */
+.trust-links a.trust-github{display:inline-flex;align-items:center;gap:10px;
+  padding:13px 22px;border-radius:999px;border:1px solid rgba(196,167,255,.5);
+  background:linear-gradient(135deg,rgba(124,58,237,.4),rgba(124,58,237,.12));
+  box-shadow:0 18px 38px -18px rgba(124,58,237,.9);
+  transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
+.trust-links a.trust-github:hover{transform:translateY(-3px);border-color:rgba(196,167,255,.85);
+  box-shadow:0 24px 46px -18px rgba(124,58,237,1)}
+.trust-links a.trust-github svg{width:19px;height:19px}
+.trust-links{align-items:center}
+
+/* ---------- FAQ ---------- */
+.faq{position:relative;isolation:isolate;overflow-x:clip;
+  padding:clamp(110px,15vh,180px) 0 clamp(80px,11vh,130px)}
+.faq::before{content:"FAQ";position:absolute;top:36px;right:-1%;z-index:-1;
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1;
+  font-size:clamp(5rem,13vw,12rem);color:transparent;
+  -webkit-text-stroke:1px rgba(196,167,255,.10);pointer-events:none}
+.faq .reveal{opacity:1}
+.faq-list{margin-top:76px;display:grid;gap:16px;max-width:920px}
+.faq-item{border:1px solid var(--border);border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(124,58,237,.07),rgba(10,5,26,.42));
+  transition:border-color .5s,box-shadow .5s,background .5s}
+.faq-item:hover{border-color:rgba(196,167,255,.42)}
+.faq-item.is-open{border-color:rgba(196,167,255,.55);
+  background:
+    radial-gradient(640px circle at 88% 0%,rgba(124,58,237,.26),transparent 56%),
+    linear-gradient(180deg,rgba(124,58,237,.11),rgba(10,5,26,.45));
+  box-shadow:0 34px 68px -40px rgba(124,58,237,.85)}
+.faq-item h3{margin:0}
+.faq-question{width:100%;display:flex;align-items:center;gap:20px;text-align:left;
+  padding:28px 30px;background:none;border:0;cursor:pointer;color:inherit;
+  font-family:var(--font-display);font-size:clamp(1.08rem,2vw,1.32rem);
+  font-weight:700;letter-spacing:-.015em}
+.faq-num{font-family:var(--font-mono);font-size:.78rem;font-weight:600;
+  color:var(--violet-2);flex:none}
+.faq-question-text{flex:1}
+.faq-chevron{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:42px;height:42px;border-radius:50%;color:var(--violet-2);
+  border:1px solid rgba(196,167,255,.4);
+  background:linear-gradient(150deg,rgba(124,58,237,.28),rgba(124,58,237,.06));
+  transition:transform .55s cubic-bezier(.22,1,.36,1),background .4s,color .4s}
+.faq-chevron svg{width:20px;height:20px}
+.faq-item.is-open .faq-chevron{transform:rotate(180deg);color:#fff;
+  background:linear-gradient(150deg,var(--violet),var(--violet-2))}
+.faq-panel{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1),visibility 0s .6s}
+.faq-item.is-open .faq-panel{grid-template-rows:1fr;visibility:visible;
+  transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
+.faq-panel-inner{overflow:hidden;min-height:0}
+.faq-panel p{padding:0 30px 32px 82px;line-height:1.85;color:var(--muted);max-width:62ch}
+.faq-cta{margin-top:54px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.faq-cta p{font-family:var(--font-display);font-size:1.3rem;font-weight:700;letter-spacing:-.015em}
+.faq-cta .btn{display:inline-flex;align-items:center;gap:10px}
+.faq-cta .btn svg{width:18px;height:18px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.faq-cta .btn:hover svg{transform:translate(3px,-3px)}
+
+/* ---------- Services process visual ---------- */
+.service-process{position:relative}
+.service-process::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--violet),var(--violet-2),rgba(196,167,255,.15));
+  transform-origin:left;animation:processLine 1.6s cubic-bezier(.22,1,.36,1) both}
+@keyframes processLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.workflow-icon{display:inline-flex;align-items:center;justify-content:center;
+  width:50px;height:50px;margin-bottom:18px;border-radius:16px;color:var(--step-color,#c4b5fd);
+  background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 30px -16px var(--step-glow,rgba(124,58,237,.6));
+  transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.workflow-icon svg{width:24px;height:24px}
+.workflow-step:hover .workflow-icon{transform:translateY(-5px) rotate(-6deg)}
+.service-process .workflow-step::before{width:11px;height:11px;top:-6px;
+  background:var(--step-color,var(--violet-2));
+  box-shadow:0 0 0 5px rgba(124,58,237,.18),0 0 18px var(--step-glow,rgba(168,85,247,.7))}
+
+/* ---------- Watch demo pairing on project cards ---------- */
+.project-cta.watch-demo{color:#fff}
+.project-cta.watch-demo svg{color:#f472b6}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:768px){
+  .why-grid{grid-template-columns:minmax(0,1fr)}
+  .why-me{margin-top:84px}
+  .faq::before{font-size:3.8rem;top:24px}
+  .faq-list{margin-top:56px}
+  .faq-question{padding:24px 22px;gap:14px}
+  .faq-panel p{padding:0 22px 28px}
+  .faq-chevron{width:38px;height:38px}
+  .service-process::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .why-card,.why-icon,.faq-item,.faq-chevron,.workflow-icon{transition:none}
+  .why-card:hover,.why-card:hover .why-icon,.workflow-step:hover .workflow-icon{transform:none}
+  .faq-panel,.faq-item.is-open .faq-panel{transition:none}
+  .service-process::before{animation:none}
+  .faq-cta .btn:hover svg{transform:none}
+  .trust-links a.trust-github{transition:none}
+  .trust-links a.trust-github:hover{transform:none}
+}
